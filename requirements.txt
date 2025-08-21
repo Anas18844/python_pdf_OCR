@@ -1,0 +1,163 @@
+# ============================================================================
+# PRODUCTION REQUIREMENTS - PYTHON PDF OCR WITH AI ANALYSIS
+# ============================================================================
+# Version pinned for production stability and security
+# Update with caution and test thoroughly before deployment
+# ============================================================================
+
+# ============================================================================
+# CORE WEB FRAMEWORK
+# ============================================================================
+
+# Flask web framework - Core application server
+Flask==3.0.3
+
+# Flask CORS extension - Cross-origin resource sharing
+Flask-CORS==5.0.0
+
+# Werkzeug WSGI utilities - HTTP handling and security
+Werkzeug==3.0.4
+
+# Gunicorn WSGI server - Production deployment server
+gunicorn==21.2.0
+
+# Gevent async library - High performance networking
+gevent==24.2.1
+
+# ============================================================================
+# AI/ML SERVICES - CORE FUNCTIONALITY
+# ============================================================================
+
+# Mistral AI SDK - PDF OCR text extraction
+mistralai==1.9.7
+
+# Google Generative AI - Business analysis and insights
+google-generativeai==0.8.5
+
+# Google Auth library - Authentication for Google services
+google-auth==2.33.0
+
+# ============================================================================
+# ENVIRONMENT AND CONFIGURATION
+# ============================================================================
+
+# Python-dotenv - Environment variable management
+python-dotenv==1.0.1
+
+# ============================================================================
+# HTTP CLIENT AND FILE HANDLING
+# ============================================================================
+
+# Requests - HTTP client for external API calls
+requests==2.32.3
+
+# urllib3 - HTTP library (requests dependency)
+urllib3==2.5.0
+
+# Certifi - SSL certificate verification
+certifi==2025.6.15
+
+# ============================================================================
+# DATA PROCESSING AND ANALYSIS
+# ============================================================================
+
+# Pandas - Data analysis and manipulation
+pandas==2.2.2
+
+# NumPy - Numerical computing (pandas dependency)
+numpy==2.3.2
+
+# ============================================================================
+# LOGGING AND MONITORING
+# ============================================================================
+
+# Coloredlogs - Enhanced console logging
+coloredlogs==15.0.1
+
+# Python-json-logger - Structured logging
+python-json-logger==2.0.7
+
+# ============================================================================
+# SECURITY AND VALIDATION
+# ============================================================================
+
+# Python-magic - File type validation
+python-magic==0.4.27
+
+# Filetype - Additional file type detection
+filetype==1.2.0
+
+# Cryptography - Security utilities
+cryptography==42.0.8
+
+# ============================================================================
+# DEVELOPMENT AND TESTING (Remove in minimal production deployment)
+# ============================================================================
+
+# PyTest - Testing framework
+pytest==8.3.3
+
+# PyTest-cov - Test coverage reporting
+pytest-cov==5.0.0
+
+# Black - Code formatting
+black==24.8.0
+
+# Flake8 - Code linting
+flake8==7.1.1
+
+# ============================================================================
+# OPTIONAL INTEGRATIONS
+# ============================================================================
+
+# pyngrok - ngrok integration for development/testing
+# Uncomment if ngrok functionality is needed
+# pyngrok==7.2.0
+
+# Redis - Caching and session storage
+# Uncomment if Redis caching is implemented
+# redis==5.1.1
+
+# Celery - Background task processing
+# Uncomment if async processing is implemented  
+# celery==5.4.0
+
+# ============================================================================
+# PRODUCTION MONITORING (Optional)
+# ============================================================================
+
+# Prometheus Flask exporter - Metrics collection
+# Uncomment if Prometheus monitoring is needed
+# prometheus-flask-exporter==0.23.0
+
+# Sentry SDK - Error tracking and performance monitoring
+# Uncomment if Sentry integration is needed
+# sentry-sdk[flask]==2.14.0
+
+# ============================================================================
+# DEPLOYMENT NOTES
+# ============================================================================
+#
+# Production Deployment:
+# 1. Install all requirements: pip install -r requirements.txt
+# 2. For minimal deployment, remove development dependencies
+# 3. Pin exact versions for security and stability
+# 4. Regular security updates - check for vulnerabilities weekly
+# 5. Use pip-audit to scan for known vulnerabilities
+#
+# Security Scanning:
+# pip install pip-audit
+# pip-audit --requirement requirements.txt
+#
+# Version Updates:
+# 1. Test in development environment first
+# 2. Check compatibility with existing code
+# 3. Review changelog for breaking changes
+# 4. Update gradually and test thoroughly
+#
+# Performance:
+# - gevent provides async capabilities for better performance
+# - gunicorn handles multiple workers for scaling
+# - Consider using wheel packages for faster installation
+#
+# ============================================================================

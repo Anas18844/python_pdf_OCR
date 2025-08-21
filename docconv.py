@@ -1,11 +1,11 @@
 import base64
 from mistralai import Mistral
 
-with open("document.pdf", "rb") as f:
+with open("Birthday_Cake_Candles_Task_PDF.pdf", "rb") as f:
     pdf_bytes = f.read()
 
 b64 = base64.b64encode(pdf_bytes).decode()
-client = Mistral(api_key="97ZQlsV45YrDusgZRwjArWGbh3nerFPb")
+client = Mistral(api_key="pNv25BSzwSyggnhVQXRMEQ4zcH89uQLp")
 
 resp = client.ocr.process(
     model="mistral-ocr-latest",

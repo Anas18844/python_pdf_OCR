@@ -1,3 +1,14 @@
+# ============================================================================
+# GITIGNORE FOR PYTHON PDF OCR WITH AI ANALYSIS
+# ============================================================================
+# Comprehensive .gitignore for production Python Flask application
+# Excludes sensitive data, temporary files, and environment-specific files
+# ============================================================================
+
+# ============================================================================
+# PYTHON SPECIFIC
+# ============================================================================
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -20,15 +31,12 @@ parts/
 sdist/
 var/
 wheels/
-share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
 
 # PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
 
@@ -46,165 +54,266 @@ htmlcov/
 nosetests.xml
 coverage.xml
 *.cover
-*.py,cover
 .hypothesis/
 .pytest_cache/
-cover/
 
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-
-# Flask stuff:
-instance/
-.webassets-cache
-
-# Scrapy stuff:
-.scrapy
-
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-.pybuilder/
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
-
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-#Pipfile.lock
-
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-#poetry.lock
-
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#pdm.lock
-#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
-#   in version control.
-#   https://pdm.fming.dev/#use-with-ide
-.pdm.toml
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
-.env
-.venv
+# Virtual environments
+.env/
+.venv/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
 
-# Spyder project settings
-.spyderproject
-.spyproject
+# ============================================================================
+# APPLICATION SPECIFIC - KEEP PRODUCTION .ENV AS REQUESTED
+# ============================================================================
 
-# Rope project settings
-.ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be added to the global gitignore or merged into this project gitignore.  For a PyCharm
-#  project, it is recommended to include the following files:
-#  .idea/
-#  *.iml
-#  *.ipr
-#  *.iws
-
-# Project-specific files
-# Environment variables and API keys
-.env
+# Local environment overrides (keep main .env for team access)
 .env.local
-.env.production
+.env.development
 .env.staging
+.env.test
 
-# Log files
-*.log
-conversion.log
+# ============================================================================
+# TEMPORARY FILES AND UPLOADS
+# ============================================================================
 
-# Database files
-*.csv
-processed_files.csv
-
-# Document directories (if they contain sensitive or large files)
-docs_import/
-docs_exports/
-
-# Temporary files
+# Temporary file uploads
+temp_uploads/
+uploads/
 *.tmp
 *.temp
-temp/
-tmp/
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Processing cache
+cache/
+.cache/
 
-# IDE files
+# ============================================================================
+# LOGGING AND MONITORING
+# ============================================================================
+
+# Log files
+logs/
+*.log
+*.log.*
+log_*
+
+# Monitoring data
+metrics/
+.prometheus/
+
+# ============================================================================
+# DATABASE AND DATA FILES
+# ============================================================================
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# CSV data files (but keep sample/test data)
+processed_files.csv
+batch_results.csv
+
+# JSON data files
+*.json
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# ============================================================================
+# SECURITY AND SECRETS
+# ============================================================================
+
+# API Keys and secrets (additional protection)
+secrets.txt
+api_keys.txt
+.secrets
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# SSH keys
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# ============================================================================
+# DEVELOPMENT TOOLS
+# ============================================================================
+
+# IDE and editor files
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# Poetry
+poetry.lock
+
+# ============================================================================
+# DOCKER AND CONTAINERIZATION
+# ============================================================================
+
+# Docker
+Dockerfile.local
+docker-compose.override.yml
+.dockerignore
+
+# ============================================================================
+# CLOUD AND DEPLOYMENT
+# ============================================================================
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# AWS
+.aws/
+
+# Google Cloud
+.gcloud/
+
+# Azure
+.azure/
+
+# ============================================================================
+# CI/CD AND AUTOMATION
+# ============================================================================
+
+# GitHub Actions local testing
+.github/workflows/*.local.yml
+
+# Local deployment scripts
+deploy_local.sh
+deploy_dev.sh
+
+# ============================================================================
+# DOCUMENTATION BUILD
+# ============================================================================
+
+# Sphinx documentation
+docs/_build/
+
+# MkDocs
+site/
+
+# ============================================================================
+# TESTING AND QUALITY ASSURANCE
+# ============================================================================
+
+# Test results
+test-results/
+test_output/
+.test_env
+
+# Performance testing
+performance_results/
+*.perf
+
+# Security scan results
+security_reports/
+*.sarif
+
+# ============================================================================
+# OPERATING SYSTEM SPECIFIC
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ============================================================================
+# BACKUP AND TEMPORARY FILES
+# ============================================================================
 
 # Backup files
-*.bak
 *.backup
+*.bak
+*.orig
 
-docs_import/
-docs_exports/
+# Temporary files
+.tmp/
+tmp/
+temp/
+
+# Archive files (exclude from repo)
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# ============================================================================
+# PACKAGE MANAGERS
+# ============================================================================
+
+# npm (if any Node.js tooling is added)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================================================================
+# MONITORING AND PROFILING
+# ============================================================================
+
+# Profiling data
+*.prof
+.profiling/
+
+# Memory dumps
+*.hprof
+heapdump.*
+
+# ============================================================================
+# LOCAL DEVELOPMENT OVERRIDES
+# ============================================================================
+
+# Local configuration overrides
+config.local.py
+settings.local.py
+
+# Development database
+dev.db
+development.db
+
+# Local test files
+test_*.pdf
+sample_*.pdf
